@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "note": "India test (from 2026-11-25). Times are Europe/Berlin; India (IST) is UTC+5:30. Before 2026-12-01 slot D is not used because Sattelfest reels go out at 16:30. Each test reel is measured at about 24 h; on evaluate_on the run picks the best slot and the three best variants and stores them in result. From 2026-11-26 the test runs only band variants, because the bands do best on every platform. From 2026-11-27 to 2026-12-01 the band series (see series) runs instead of the test: one ready-made video per day at slot A. The test pauses for these five days; its remaining seven days moved from 11-27..12-03 to 12-02..12-08 and evaluate_on from 12-04 to 12-09. Series reels are measured like all others but do not count in the slot and variant evaluation.",
   "slots": {
     "A": {
@@ -26,7 +26,7 @@
     "from": "2026-11-27",
     "until": "2026-12-01",
     "summary_on": "2026-12-02",
-    "note": "Five ready-made videos (Studio 3.9, 1080p60, 32 s), rendered and checked on 2026-11-26. They tell one story (score 1:0, 1:1, 1:2; record 1024, then 2048), so they are posted exactly as they are, in this order, one per day. serie.sh fetches the file of a day and checks its sha256. The same video can be rendered again with VARIANT=<variant> node render.mjs (the variant fixes seed and settings).",
+    "note": "Five ready-made videos (Studio 3.9, 1080p60, 32 s), rendered and checked on 2026-11-26. They tell one story (score 1:0, 1:1, 1:2; record 1024, then 2048), so they are posted exactly as they are, in this order, one per day. serie.sh fetches the file of a day and checks its sha256. The same video can be rendered again with VARIANT=<variant> node render.mjs (the variant fixes seed and settings). On 2026-11-28 Jerome asked that the ball always flies all the way to the top: days 3 to 5 were rendered again with ropeRebound top and the camera following the ball (same winners, score and record; day 3 now has seven lead changes instead of six). Days 1 and 2 were posted with the fixed hop.",
     "days": [
       {
         "date": "2026-11-27",
@@ -71,15 +71,15 @@
         "preset": "duell",
         "seed": 3,
         "name": "Serie Tag 3: Duell, Orange gleicht aus 1:1",
-        "what": "Duell: wieder sechs Führungswechsel, Orange gleicht aus, Stand 1:1",
+        "what": "Duell: sieben Führungswechsel, Orange gleicht aus, Stand 1:1",
         "branch": "serie-3",
         "path": "serie3.mp4",
-        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/44853a22facdf75744eb7c8d7975c2ec016d8bbf/serie3.mp4",
-        "sha256": "bd5d842d48776c23f2b7ff52f7c93d6c27a21764eed0da03790dab631650a23a",
-        "size": 40950521,
+        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/8a98f1d760e7d8c1a068e4867e43e0e946953034/serie3.mp4",
+        "sha256": "a1651be3fe98408d637a56e22d21c2642eca8cd49adde56fa086ba76190b166e",
+        "size": 38905898,
         "seconds": 32,
         "until": 2048,
-        "thumb_ms": 27500,
+        "thumb_ms": 29000,
         "caption": "Day 3: Satisfying Slice Ball Race until 2048\n#satisfying #oddlysatisfying #slowmotion #physics"
       },
       {
@@ -92,12 +92,12 @@
         "what": "Goldenes Band reißt beim dritten Treffer, 2048 erreicht: NEW RECORD",
         "branch": "serie-4",
         "path": "serie4.mp4",
-        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/424894018d4bf5595f279d6cf188bd5b0a99f982/serie4.mp4",
-        "sha256": "6a53493805ca030f6a0b6b9531f510148ba92a544841afca9bd6efaecbf26577",
-        "size": 42124042,
+        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/a2e7f1261e44c7f9dfd82c4ad035e1699c0861d1/serie4.mp4",
+        "sha256": "3054a4105b9340f23e0f7b9ce84655cb1947363162c590c8e2e6d15c74e61572",
+        "size": 38561152,
         "seconds": 32,
         "until": 2048,
-        "thumb_ms": 28000,
+        "thumb_ms": 29000,
         "caption": "Day 4: Satisfying Slice Ball vs Golden Band until 2048\n#satisfying #oddlysatisfying #slowmotion #physics"
       },
       {
@@ -110,12 +110,12 @@
         "what": "Finale mit goldenem Band auf beiden Seiten: Orange reißt es zuerst und gewinnt die Serie 2:1 (im Bild 1:2)",
         "branch": "serie-5",
         "path": "serie5.mp4",
-        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/d72741050f8535becfdbb6a8619fa4f4863ea5d9/serie5.mp4",
-        "sha256": "84339f25108cf81c4376ba686acd1aa7829e4216fe0701c4e6e1de1748af253f",
-        "size": 40752575,
+        "file": "https://raw.githubusercontent.com/t-eilzeitgott/reels/bdea2327ae11a0e28e06170cee733ba25912abc1/serie5.mp4",
+        "sha256": "03e12595c2adef03265948d7007b696600d59e3c6612e54035466b1350db1c43",
+        "size": 38270828,
         "seconds": 32,
         "until": 2048,
-        "thumb_ms": 25600,
+        "thumb_ms": 30000,
         "caption": "Day 5: Satisfying Slice Ball Final until 2048\n#satisfying #oddlysatisfying #slowmotion #physics"
       }
     ]
