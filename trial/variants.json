@@ -1,0 +1,264 @@
+{
+ "version": "1.6.0",
+ "note": "Variants of the trial plan (2026-12-05 to 2026-12-12, see trial/README.md). kind band = the three band bases; a band recipe is one base plus changes from plan.json (mods), passed to render.mjs as EXTRA. kind other = the other Studio scenes, each with the first caption line. studio = which Studio renders it: 4.7 = artifact 07821942-2b18-48f1-9c9b-304d6e3dce11 (4.7.0), 3.3 = artifact e9925525-c709-464f-8de1-1c1ce1a1c3e0. forge = scenes with the glowing workpiece, a new version switches between the looks glut and plasma. fixedColors = the caption names the colours, so a new version keeps them.",
+ "variants": [
+  {
+   "id": "regen47",
+   "kind": "band",
+   "studio": "4.7",
+   "name": "Bänder: Regenbogen-Remix (Look und Klang vom 2.12.)",
+   "preset": "b_regen",
+   "scene": "Rainbow Slice",
+   "tags": [
+    "#satisfyingvideo",
+    "#colors"
+   ],
+   "set": {
+    "ropeRebound": "top",
+    "ropeSlow": 3,
+    "ropeSlowFrom": 64,
+    "ropeZoom": 1.3,
+    "ropeDust": 0.5,
+    "ropeCam": "auto",
+    "ropePop": false,
+    "ropeFlash": 0.25,
+    "ropeWave": 0,
+    "ropeTone": "bells"
+   }
+  },
+  {
+   "id": "retro33",
+   "kind": "band",
+   "studio": "3.3",
+   "name": "Bänder: Rezept vom 25.11. (Studio 3.3)",
+   "preset": "leinen",
+   "scene": "Slow-Mo Slice",
+   "tags": [
+    "#slowmotion",
+    "#physics"
+   ],
+   "set": {
+    "ropeRebound": "hop",
+    "ropeHop": 650,
+    "ropeSlow": 3,
+    "ropeSlowFrom": 64,
+    "ropeZoom": 1.3,
+    "ropeDust": 0.5,
+    "ropeCam": "front",
+    "ropeColor": "level",
+    "ropeBright": 0.85,
+    "ropeThick": 4,
+    "ropeGap": 10,
+    "ropePop": false,
+    "ropeFlash": 0.25,
+    "ropeEndSwing": 1.4
+   }
+  },
+  {
+   "id": "retro47",
+   "kind": "band",
+   "studio": "4.7",
+   "name": "Bänder: Rezept vom 25.11. im Studio 4.7",
+   "preset": "leinen",
+   "scene": "Slow-Mo Slice",
+   "tags": [
+    "#slowmotion",
+    "#physics"
+   ],
+   "set": {
+    "ropeRebound": "hop",
+    "ropeHop": 650,
+    "ropeSlow": 3,
+    "ropeSlowFrom": 64,
+    "ropeZoom": 1.3,
+    "ropeDust": 0.5,
+    "ropeCam": "front",
+    "ropeColor": "level",
+    "ropeBright": 0.85,
+    "ropeThick": 4,
+    "ropeGap": 10,
+    "ropePop": false,
+    "ropeFlash": 0.25,
+    "ropeEndSwing": 1.4,
+    "ropeDetail": "classic",
+    "ropeWave": 0,
+    "ropeTone": "bells"
+   }
+  },
+  {
+   "id": "o_schmiede",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Schmiede",
+   "preset": "schmiede",
+   "caption1": "Satisfying Forge until 256 sides",
+   "tags": [
+    "#forging",
+    "#satisfyingvideo"
+   ],
+   "forge": true,
+   "set": {}
+  },
+  {
+   "id": "o_passt",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Passt",
+   "preset": "passt",
+   "caption1": "Satisfying Perfect Fit",
+   "tags": [
+    "#perfectfit",
+    "#puzzle"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_mond",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Mond",
+   "preset": "mond",
+   "caption1": "Satisfying Rock to Moon until 360",
+   "tags": [
+    "#moon",
+    "#space"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_kette",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Kettenreaktion",
+   "preset": "kette",
+   "caption1": "Satisfying Split Balls until 2000",
+   "tags": [
+    "#physics",
+    "#simulation"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_teilen",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Teilen",
+   "preset": "teilen",
+   "caption1": "Satisfying Cut until 4096",
+   "tags": [
+    "#cutting",
+    "#satisfyingvideo"
+   ],
+   "forge": true,
+   "set": {}
+  },
+  {
+   "id": "o_sort",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Sortieren",
+   "preset": "sort_quick",
+   "caption1": "Satisfying Quicksort",
+   "tags": [
+    "#coding",
+    "#algorithm"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_tore",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Tore",
+   "preset": "tore_x2",
+   "caption1": "Satisfying Multiply Balls until 20000",
+   "tags": [
+    "#physics",
+    "#simulation"
+   ],
+   "set": {
+    "length": 30
+   }
+  },
+  {
+   "id": "o_stanze",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Stanze",
+   "preset": "stanze",
+   "caption1": "Satisfying Stamp Press until 64",
+   "tags": [
+    "#hydraulicpress",
+    "#satisfyingvideo"
+   ],
+   "forge": true,
+   "set": {}
+  },
+  {
+   "id": "o_pendel",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Pendelwelle",
+   "preset": "pendel",
+   "caption1": "Satisfying Pendulum Wave, wait for the sync",
+   "tags": [
+    "#pendulum",
+    "#physics"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_revier",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Revier",
+   "preset": "revier_duell",
+   "caption1": "Green vs Blue, who wins?",
+   "tags": [
+    "#battle",
+    "#simulation"
+   ],
+   "fixedColors": true,
+   "set": {}
+  },
+  {
+   "id": "o_ringe",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Ring-Flucht",
+   "preset": "ringe",
+   "caption1": "Satisfying Ring Escape",
+   "tags": [
+    "#physics",
+    "#simulation"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_ecken",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Ecken",
+   "preset": "ecken",
+   "caption1": "Satisfying Bounce until 40 sides",
+   "tags": [
+    "#geometry",
+    "#physics"
+   ],
+   "set": {}
+  },
+  {
+   "id": "o_domino",
+   "kind": "other",
+   "studio": "4.7",
+   "name": "Domino",
+   "preset": "domino",
+   "caption1": "Satisfying Domino Spiral until 1194",
+   "tags": [
+    "#domino",
+    "#satisfyingvideo"
+   ],
+   "set": {}
+  }
+ ]
+}

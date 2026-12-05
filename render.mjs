@@ -1,6 +1,9 @@
-// reels render v1.5.2: renders one "satisfying" video from the Talfahrt Studio page.
-// usage: [VARIANT=remix] [DAY=7] [AVOID=presse,leinen] [PREVIEW=1] node render.mjs <studio index.html> <out.mp4> [presetId] [seed]
+// reels render v1.6.0: renders one "satisfying" video from the Talfahrt Studio page.
+// usage: [VARIANT=remix] [VARIANTS_FILE=trial/variants.json] [EXTRA='{"ropeHook":"reach"}'] [DAY=7] [AVOID=presse,leinen] [PREVIEW=1] node render.mjs <studio index.html> <out.mp4> [presetId] [seed]
 //   VARIANT: a curated variant from variants.json (Studio preset + extra settings). A variant may fix its own seed and caption.
+//   VARIANTS_FILE (1.6.0): read the variants from this file instead of variants.json (the trial plan keeps its own list in trial/variants.json).
+//   EXTRA (1.6.0): JSON with more Studio settings, laid over the variant's own (the trial plan passes the recipe's changes and the colours this way).
+//     "endcard": false in the variant or in EXTRA switches the slicer endcard off (the Studio drops this key in set(), so it is written into the state right before the export).
 //   Without VARIANT a random preset from POOL is used (AVOID skips presets).
 //   PREVIEW=1 renders 720p30 for a quick look instead of 1080p60.
 //   DAY=<n> shows the green "DAY <n>" tag top left (Studio setting serieDay), from 2026-12-02 on every daily reel (Jerome's wish).
@@ -13,12 +16,17 @@ const [, , htmlPath, outPath, forcePreset, forceSeed] = process.argv;
 if (!htmlPath || !outPath) { console.error('usage: node render.mjs index.html out.mp4 [preset] [seed]'); process.exit(2); }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const VARIANTS = JSON.parse(fs.readFileSync(path.join(here, 'variants.json'), 'utf8')).variants;
+const VARIANTS = JSON.parse(fs.readFileSync(process.env.VARIANTS_FILE ? path.resolve(process.env.VARIANTS_FILE) : path.join(here, 'variants.json'), 'utf8')).variants;
 const variant = process.env.VARIANT ? VARIANTS.find(v => v.id === process.env.VARIANT) : null;
 if (process.env.VARIANT && !variant) { console.error('unknown variant', process.env.VARIANT, 'known:', VARIANTS.map(v => v.id).join(',')); process.exit(2); }
 const preview = process.env.PREVIEW === '1';
 const day = process.env.DAY ? Number(process.env.DAY) : 0;
 if (process.env.DAY && !(Number.isInteger(day) && day >= 1 && day <= 99)) { console.error('DAY must be 1..99, got', process.env.DAY); process.exit(2); }
+let extraEnv = null;
+if (process.env.EXTRA) { try { extraEnv = JSON.parse(process.env.EXTRA); } catch (e) { console.error('EXTRA is not JSON:', e.message); process.exit(2); } if (!extraEnv || typeof extraEnv !== 'object' || Array.isArray(extraEnv)) { console.error('EXTRA must be a JSON object'); process.exit(2); } }
+// settings of this run: the variant's own, then EXTRA on top
+const runSet = variant || extraEnv ? Object.assign({}, variant ? variant.set : {}, extraEnv || {}) : null;
+const noEndcard = !!runSet && runSet.endcard === false;
 
 // weights: the bands did best on Instagram, the press did best on TikTok
 const POOL = [
@@ -52,19 +60,21 @@ if (!known.includes(presetId)) { if (variant) { console.error('variant preset mi
 const seed = forceSeed ? Number(forceSeed) : variant && variant.seed ? variant.seed : 1 + Math.floor(Math.random() * 99999);
 const out = preview ? { res: 720, fps: 30 } : { res: 1080, fps: 60 };
 
-const chosen = await page.evaluate(async ({ presetId, seed, extra, out, day }) => {
+const chosen = await page.evaluate(async ({ presetId, seed, extra, out, day, noEndcard }) => {
   const s = window.__studio;
   await s.preset(presetId);
   const isRopes = s.state().machine === 'ropes';
   // bands without a variant: half the time a fresh look from the dice (the dice stay with the bands)
   if (!extra && isRopes && Math.random() < 0.5) await s.dice();
   await s.set(Object.assign({}, extra || {}, day ? { serieDay: day } : {}, { seed, sound: true, logo: true, res: out.res, fps: out.fps, quality: 'mid' }));
+  if (noEndcard) s.state().endcard = false;
   const st = s.state(), S = s.sim();
   // the number behind "--until" in the picture
   const until = !S ? null : S.MACH === 'ropes' ? (S.rope.until || S.rope.total * 2) : S.MACH === 'duell' && S.proc ? S.proc.until : Math.round(S.CAP * (S.hudScale || 1));
   return { day: st.serieDay | 0, preset: presetId, name: (s.presets().find(p => p.id === presetId) || {}).name, desc: (s.presets().find(p => p.id === presetId) || {}).desc, seed: st.seed, machine: st.machine, colors: [st.c1, st.c2, st.c3], grain: st.grain, title: st.title, until };
-}, { presetId, seed, extra: variant ? variant.set : null, out, day });
+}, { presetId, seed, extra: runSet, out, day, noEndcard });
 if (variant) Object.assign(chosen, { variant: variant.id, name: variant.name, scene: variant.scene, tags: variant.tags }, variant.caption ? { caption: variant.caption } : {});
+if (extraEnv) chosen.extra = extraEnv;
 console.log('chosen', JSON.stringify(chosen));
 
 const t0 = Date.now();
