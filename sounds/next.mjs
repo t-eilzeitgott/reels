@@ -1,0 +1,34 @@
+// reels sounds v1.0.0: decides what one run of the 6-hour plan posts (Jerome, 11.12.2026: new videos with the band sounds, always trial reels).
+// usage: node sounds/next.mjs <now YYYY-MM-DDTHH:MM, Europe/Berlin>   prints one JSON decision; {"due": false, ...} when nothing is due
+// The decision says everything the run needs: sound, colours, hook, settings for the Studio, seed, caption, cover frame.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const plan = JSON.parse(fs.readFileSync(path.join(here, 'plan.json'), 'utf8'));
+const histFile = path.join(here, 'history.jsonl');
+const hist = fs.existsSync(histFile) ? fs.readFileSync(histFile, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+const now = process.argv[2];
+if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(now || '')) { console.error('usage: node sounds/next.mjs YYYY-MM-DDTHH:MM'); process.exit(2); }
+const min = s => { const [d, t] = s.split('T'), [Y, M, D] = d.split('-').map(Number), [h, m] = t.split(':').map(Number); return Date.UTC(Y, M - 1, D, h, m) / 60000; };
+const fmt = x => new Date(x * 60000).toISOString().slice(0, 16);
+// every slot of the plan, in order
+const slots = []; for (let d = min(plan.first.slice(0, 10) + 'T00:00'); d <= min(plan.last.slice(0, 10) + 'T00:00'); d += 1440) for (const s of plan.slots) { const [h, m] = s.split(':').map(Number), at = d + h * 60 + m; if (at >= min(plan.first) && at <= min(plan.last)) slots.push(fmt(at)); }
+const t = min(now), done = new Set(hist.map(h => h.at));
+const slot = slots.find(s => Math.abs(min(s) - t) <= plan.window_min && !done.has(s));
+const later = slots.find(s => min(s) > t + plan.window_min);
+if (!slot) { console.log(JSON.stringify({ due: false, next: later || null, finished: !later && t > min(plan.last) + plan.window_min, posted: hist.filter(h => h.status === 'posted').length, of: slots.length })); process.exit(0); }
+const n = slots.indexOf(slot) + 1;
+// the sound: the one used least so far, in the order of the plan (so all of them come round before any comes twice)
+const used = id => hist.filter(h => h.sound === id && h.status !== 'failed').length;
+const sound = plan.sounds.slice().sort((a, b) => used(a.id) - used(b.id) || plan.sounds.indexOf(a) - plan.sounds.indexOf(b))[0];
+// colours: never one of the last four
+const recent = hist.slice(-4).map(h => h.palette), names = Object.keys(plan.palettes).filter(p => !recent.includes(p));
+const palette = names[Math.floor(Math.random() * names.length)], [c1, c2, c3] = plan.palettes[palette];
+// every third video asks "Will it touch the top?" and the ball does: the ceiling shot at 256, 128 or 512, as a hard hit or a soft touch
+const top = n % plan.top_every === 0, k = Math.floor(n / plan.top_every);
+const set = Object.assign({}, plan.base, { ropeTone: sound.id, c1, c2, c3 });
+if (top) Object.assign(set, { ropeHook: 'top', ropeLevels: plan.top.ropeLevels, length: plan.top.length, ropeCeil: plan.top.ceil[k % plan.top.ceil.length], ropeCeilMode: plan.top.modes[k % plan.top.modes.length] });
+const seed = 1 + Math.floor(Math.random() * 99999);
+const caption = plan.caption.replace('{tags}', sound.tags);
+console.log(JSON.stringify({ due: true, n, of: slots.length, at: slot, sound: sound.id, label: sound.name + (top ? ' · Will it touch the top?' : ' · Can it reach 8192?'), hook: top ? 'top' : 'reach', palette, seed, set, caption, trial: 'SS_PERFORMANCE', thumb_frac: plan.thumb_frac, studio: plan.studio }));
