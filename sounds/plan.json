@@ -1,5 +1,5 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "ordered": "2026-12-11 von Jerome: den 6-Stunden-Job durch neue Videos mit den Bänder-Sounds ersetzen, Layout wie die Beispielvideos, zwischendurch der Hook „Will it touch the top?“, oben „comment with a gif“, immer als Testreel",
  "first": "2026-12-12T02:41",
  "last": "2026-12-18T20:41",
@@ -182,7 +182,10 @@
   "ropePop": true,
   "logo": true,
   "endcard": false,
-  "ropeFinale": "loop"
+  "ropeFinale": "loop",
+  "ropeRebound": "top",
+  "ropeSlow": 3,
+  "ropeCam": "auto"
  },
  "top": {
   "ropeHook": "top",
@@ -200,5 +203,6 @@
  },
  "caption": "Comment with a Gif! \n\nPlay for Free:\nLink in Bio❤️\n\n#satisfying #oddlysatisfying {tags}",
  "thumb_frac": 0.75,
- "loop": "2026-12-13 von Jerome: alle künftigen Testreels als perfekte Loop (am Ende zurück zum ersten Bild, ohne Schnitt), daher ohne Endcard"
+ "loop": "2026-12-13 von Jerome: alle künftigen Testreels als perfekte Loop (am Ende zurück zum ersten Bild, ohne Schnitt), daher ohne Endcard",
+ "slow": "2026-12-13 von Jerome: immer bis oben (ropeRebound top) und Zeitlupe; Stärke 3 wie im Erfolgsrezept vom 25.11., Vergleich 1,5 gegen 3 liegt bei Jerome"
 }

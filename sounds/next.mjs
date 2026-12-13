@@ -1,4 +1,4 @@
-// reels sounds v1.1.0: decides what one run of the 6-hour plan posts (Jerome, 11.12.2026: new videos with the band sounds, always trial reels).
+// reels sounds v1.2.0: decides what one run of the 6-hour plan posts (Jerome, 11.12.2026: new videos with the band sounds, always trial reels).
 // usage: node sounds/next.mjs <now YYYY-MM-DDTHH:MM, Europe/Berlin>   prints one JSON decision; {"due": false, ...} when nothing is due
 // The decision says everything the run needs: sound, colours, hook, settings for the Studio, seed, caption, cover frame.
 import fs from 'node:fs';

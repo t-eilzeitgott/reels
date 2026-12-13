@@ -1,4 +1,4 @@
-// reels sounds v1.1.0: writes the result of a run to sounds/history.jsonl
+// reels sounds v1.2.0: writes the result of a run to sounds/history.jsonl
 // usage: node sounds/log.mjs <decision.json> status=<posted|failed|skipped> [posted=..] [permalink=..] [media_id=..] [seconds=..] [download=..] [note=..]
 import fs from 'node:fs';
 import path from 'node:path';
