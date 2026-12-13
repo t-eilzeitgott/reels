@@ -1,4 +1,4 @@
-// reels sounds v1.2.0: renders the video of a decision from sounds/next.mjs with the Talfahrt Studio (1080 × 1920, 60 fps).
+// reels sounds v1.3.0: renders the video of a decision from sounds/next.mjs with the Talfahrt Studio (1080 × 1920, 60 fps).
 // usage: node sounds/render.mjs <decision.json> <studio index.html> <out.mp4>   [PREVIEW=1 renders 720p30]
 // prints "RENDERED {seconds, thumb_ms, endcard}" at the end
 import { chromium } from 'playwright';

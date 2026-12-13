@@ -1,5 +1,5 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "ordered": "2026-12-11 von Jerome: den 6-Stunden-Job durch neue Videos mit den Bänder-Sounds ersetzen, Layout wie die Beispielvideos, zwischendurch der Hook „Will it touch the top?“, oben „comment with a gif“, immer als Testreel",
  "first": "2026-12-12T02:41",
  "last": "2026-12-18T20:41",
@@ -170,8 +170,8 @@
  },
  "base": {
   "machine": "ropes",
-  "ropeLevels": 12,
-  "length": 31,
+  "ropeLevels": 10,
+  "length": 38,
   "ropeColor": "flow",
   "ropeHook": "reach",
   "title": "comment with a gif",
@@ -184,13 +184,13 @@
   "endcard": false,
   "ropeFinale": "loop",
   "ropeRebound": "top",
-  "ropeSlow": 3,
+  "ropeSlow": 1.5,
   "ropeCam": "auto"
  },
  "top": {
   "ropeHook": "top",
-  "ropeLevels": 11,
-  "length": 34,
+  "ropeLevels": 10,
+  "length": 38,
   "ceil": [
    256,
    128,
@@ -204,5 +204,5 @@
  "caption": "Comment with a Gif! \n\nPlay for Free:\nLink in Bio❤️\n\n#satisfying #oddlysatisfying {tags}",
  "thumb_frac": 0.75,
  "loop": "2026-12-13 von Jerome: alle künftigen Testreels als perfekte Loop (am Ende zurück zum ersten Bild, ohne Schnitt), daher ohne Endcard",
- "slow": "2026-12-13 von Jerome: immer bis oben (ropeRebound top) und Zeitlupe; Stärke 3 wie im Erfolgsrezept vom 25.11., Vergleich 1,5 gegen 3 liegt bei Jerome"
+ "slow": "2026-12-13 von Jerome: viel zu schnell, Start entspannter, alles langsamer, im Zweifel länger oder nur bis 2048. Jetzt bis 2048, 38 s, Zeitlupe 1,5x: Höchsttempo der Kugel ~7.400 px/s wie im 102k-Reel vom 9.12. (vorher ~48.000), erster Flug ~1 s (vorher 0,3 s)"
 }
