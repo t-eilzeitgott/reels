@@ -1,4 +1,4 @@
-// reels sounds v1.4.0: numbers for the 6-hour sound plan.
+// reels sounds v1.5.0: numbers for the 6-hour sound plan.
 // usage: node sounds/report.mjs links   → [[n, permalink], …] of the posted reels (for the measurement)
 //        node sounds/report.mjs         → one JSON object: per reel the views closest to 24 h, per sound and per hook the mean
 import fs from 'node:fs';

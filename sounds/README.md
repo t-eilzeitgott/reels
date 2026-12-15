@@ -1,6 +1,6 @@
 # Sound-Plan (12. bis 18.12.2026)
 
-Version 1.4.0. Jerome hat am 11.12.2026 den 6-Stunden-Job umgestellt: statt des Testreel-Plans in `trial/` jetzt neue Bänder-Videos mit den Sounds aus Studio 4.9 bis 4.11, im Layout der Beispielvideos vom 11.12., immer als Testreel.
+Version 1.5.0. Jerome hat am 11.12.2026 den 6-Stunden-Job umgestellt: statt des Testreel-Plans in `trial/` jetzt neue Bänder-Videos mit den Sounds aus Studio 4.9 bis 4.11, im Layout der Beispielvideos vom 11.12., immer als Testreel.
 
 - Uhrzeiten wie bisher: 02:41, 08:41, 14:41, 20:41 deutscher Zeit (Indien +4:30), vom 12.12. 02:41 bis 18.12. 20:41, 28 Videos. Am 19.12. um 02:41 kommt eine kurze Bilanz, danach schaltet sich die Aufgabe ab.
 - Sounds reihum (jeder kommt dran, bevor einer zweimal läuft): Superbike, V8, Phonk, Luftpolsterfolie, Bullet, F1, Dhol, Tastatur, Turbo, Eis-Laser, 8-Bit, Münzen, Reißverschluss.
@@ -16,3 +16,14 @@ Dateien: `plan.json` (alles Feste), `next.mjs <jetzt>` (Entscheidung eines Laufs
 ## Seit 1.4.0 (13.12.)
 
 Jerome: nah am viralen Video bleiben, aber darin herumprobieren und die Learnings mitnehmen. Jedes Video hat einen neuen Seed und einen neuen Hook: reihum aus „Can it reach 2048?“, „Wait for the last one“, „Watch till the end“ und „Will it touch the top?“ (mit Decken-Schuss), nie einer der letzten zwei. Jedes 4. Video (Nummer 6, 10, 14, …) läuft mit dem steigenden Piano (`bells`, der Klang von Day 9), die anderen mit den Motor-Sounds reihum. `report.mjs` zeigt Aufrufe je Sound und je Hook; jede Zeile in history.jsonl trägt die Plan-Version (`plan`), damit ruhige Videos ab 1.3.0 getrennt ausgewertet werden können.
+
+
+## Seit 1.5.0 (15.12.)
+
+Jerome hat drei neue Sound-Ideen geschickt, alle als Testreel (Captions von ihm):
+
+1. **Crystal Glass Piano** (`crystal`, Studio 4.12.0): Eis und Piano kombiniert. Jedes Band ein Glas-Chime mit weichem Piano-Ton, die Töne steigen im Block wie eine Combo in der Pentatonik; auf dem höchsten, letzten Rücksprung nur noch feines Eis-Knistern, der auflösende Akkord kommt nie (der Cut steckt im Ton, das Bild spult wie immer als Loop zurück). „Sofort“: lief am 15.12. um 19:44 als Extra-Testreel **X1**, zusätzlich zu den 28 (in history.jsonl mit `n: "X1"`).
+2. **Rain Droplets + Low Piano** (`rain`): Wassertropfen in der Pentatonik, aber unregelmäßig und auf beliebigen Tönen, leises Regenbett, tiefes Piano nur bei den Verdopplungen. Am 16.12. um 08:41 (Platz 18, sonst Piano).
+3. **Snow Crunch + Music Box** (`snow`): leises Schnee-Knirschen, sparsame Spieluhr; beim Decken-Schuss und auf dem letzten Rücksprung kommt das Knirschen näher und lauter und bricht kurz vor der Berührung ab. Am 16.12. um 14:41 (Platz 19), mit „Will it touch the top?“ und Decken-Schuss als „Schuss“.
+
+`plan.json` legt die beiden Plätze unter `special` fest (Sound aus `new_sounds`, Wunschfarben Ozean bzw. Mond, wenn sie nicht unter den letzten vier waren). Damit „Will it touch the top?“ beim Schnee neu ist, nehmen die zwei Plätze davor diesen Hook nicht. Studio jetzt 4.13.0 (Commit in `plan.json`), dort klingen alle alten Sounds Byte für Byte wie in 4.11.1.

@@ -1,5 +1,5 @@
 {
- "version": "1.4.0",
+ "version": "1.5.0",
  "ordered": "2026-12-11 von Jerome: den 6-Stunden-Job durch neue Videos mit den Bänder-Sounds ersetzen, Layout wie die Beispielvideos, zwischendurch der Hook „Will it touch the top?“, oben „comment with a gif“, immer als Testreel",
  "first": "2026-12-12T02:41",
  "last": "2026-12-18T20:41",
@@ -12,8 +12,8 @@
  "window_min": 50,
  "studio": {
   "repo": "t-eilzeitgott/studio",
-  "commit": "aeaa5d40ae928373dfe1fe2264d17cc7acd1fc60",
-  "version": "4.11.1"
+  "commit": "aab0b34552cd5cb44310bbf57375b3ccaf590029",
+  "version": "4.13.0"
  },
  "sounds": [
   {
@@ -218,5 +218,38 @@
   "every": 4,
   "at": 2
  },
- "learn": "2026-12-13 von Jerome: nah am viralen Video bleiben (Rezept retro/Day 9), aber darin herumprobieren: jedes Mal neuer Seed und neuer Hook, jedes 4. Video das steigende Piano (bells); report.mjs vergleicht Sounds und Hooks"
+ "learn": "2026-12-13 von Jerome: nah am viralen Video bleiben (Rezept retro/Day 9), aber darin herumprobieren: jedes Mal neuer Seed und neuer Hook, jedes 4. Video das steigende Piano (bells); report.mjs vergleicht Sounds und Hooks",
+ "concepts": "2026-12-15 von Jerome: drei neue Sound-Ideen, immer als Testreel. 1. Crystal Glass Piano sofort (Studio 4.12.0, lief am 15.12. um 19:44 als Extra X1 zusätzlich zu den 28), 2. Rain Droplets + Low Piano morgen früh (16.12. 08:41), 3. Snow Crunch + Music Box mittags (16.12. 14:41). Captions von Jerome. Studio 4.13.0 hat alle drei; alle alten Sounds klingen dort Byte für Byte wie in 4.11.1.",
+ "new_sounds": {
+  "crystal": {
+   "id": "crystal",
+   "name": "Crystal Glass Piano",
+   "scene": "Crystal Glass Piano",
+   "tags": "#asmr #glass #crystal #piano #ice"
+  },
+  "rain": {
+   "id": "rain",
+   "name": "Rain Droplets + Low Piano",
+   "scene": "Regentropfen und tiefes Piano",
+   "tags": "#asmr #rain #waterdrops #piano #satisfyingsounds"
+  },
+  "snow": {
+   "id": "snow",
+   "name": "Snow Crunch + Music Box",
+   "scene": "Schnee und Spieluhr",
+   "tags": "#asmr #snow #ice #musicbox #winter"
+  }
+ },
+ "special": {
+  "2026-12-16T08:41": {
+   "sound": "rain",
+   "palette": "Ozean"
+  },
+  "2026-12-16T14:41": {
+   "sound": "snow",
+   "palette": "Mond",
+   "hook": "top",
+   "ceil_mode": "shot"
+  }
+ }
 }
