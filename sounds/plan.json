@@ -1,5 +1,5 @@
 {
- "version": "1.5.0",
+ "version": "1.6.0",
  "ordered": "2026-12-11 von Jerome: den 6-Stunden-Job durch neue Videos mit den Bänder-Sounds ersetzen, Layout wie die Beispielvideos, zwischendurch der Hook „Will it touch the top?“, oben „comment with a gif“, immer als Testreel",
  "first": "2026-12-12T02:41",
  "last": "2026-12-18T20:41",
@@ -12,8 +12,8 @@
  "window_min": 50,
  "studio": {
   "repo": "t-eilzeitgott/studio",
-  "commit": "aab0b34552cd5cb44310bbf57375b3ccaf590029",
-  "version": "4.13.0"
+  "commit": "b526d2cddfbd646639cd17b87d9fda8cb239b041",
+  "version": "4.14.0"
  },
  "sounds": [
   {
@@ -238,6 +238,12 @@
    "name": "Snow Crunch + Music Box",
    "scene": "Schnee und Spieluhr",
    "tags": "#asmr #snow #ice #musicbox #winter"
+  },
+  "redline": {
+   "id": "redline",
+   "name": "Idle to Redline",
+   "scene": "V8 vom Leerlauf bis kurz vor den Schaltpunkt",
+   "tags": "#v8 #carsound #enginesound #redline"
   }
  },
  "special": {
@@ -251,5 +257,35 @@
    "hook": "top",
    "ceil_mode": "shot"
   }
- }
+ },
+ "redline": "2026-12-17 von Jerome: V8 (#17) ist über Nacht auf rund 26.000 Views gesprungen (26 s Average watch time bei 38 s, 23,2 % Skip rate), der Day-19-Car-Edit blieb bei 9 s (von 29 s) und 41,6 %: Es trägt der V8-Sound im satisfying Loop, nicht das Auto-Thema. Darum sofort als Extra-Testreel X2 (zusätzlich zu den 28): exakt der 38-s-Loop von #17 (Seed 98979, Koralle, Can it reach 2048?), keine Auto-Bilder, nur der neue Sound Idle to Redline (Studio 4.14.0). Messen gegen V8 (#17) und Day 19 (D19) nach Average watch time und Skip rate, nicht nur nach Views (report.mjs: compare).",
+ "compare": {
+  "x": "X2",
+  "against": [
+   17,
+   "D19"
+  ],
+  "jerome": {
+   "17": {
+    "views": 26340,
+    "avg_watch_s": 26,
+    "skip_rate": 23.2,
+    "length_s": 38,
+    "at": "2026-12-17T13:15"
+   },
+   "D19": {
+    "views": 1300,
+    "avg_watch_s": 9,
+    "skip_rate": 41.6,
+    "length_s": 29,
+    "at": "2026-12-17T13:15"
+   }
+  }
+ },
+ "extra_links": [
+  [
+   "D19",
+   "https://www.instagram.com/reel/DhBXkSbyhxc/"
+  ]
+ ]
 }

@@ -27,3 +27,12 @@ Jerome hat drei neue Sound-Ideen geschickt, alle als Testreel (Captions von ihm)
 3. **Snow Crunch + Music Box** (`snow`): leises Schnee-Knirschen, sparsame Spieluhr; beim Decken-Schuss und auf dem letzten Rücksprung kommt das Knirschen näher und lauter und bricht kurz vor der Berührung ab. Am 16.12. um 14:41 (Platz 19), mit „Will it touch the top?“ und Decken-Schuss als „Schuss“.
 
 `plan.json` legt die beiden Plätze unter `special` fest (Sound aus `new_sounds`, Wunschfarben Ozean bzw. Mond, wenn sie nicht unter den letzten vier waren). Damit „Will it touch the top?“ beim Schnee neu ist, nehmen die zwei Plätze davor diesen Hook nicht. Studio jetzt 4.13.0 (Commit in `plan.json`), dort klingen alle alten Sounds Byte für Byte wie in 4.11.1.
+
+
+## Seit 1.6.0 (17.12.)
+
+Jerome: V8 (#17, 16.12. 02:46) ist über Nacht als graduiertes Testreel auf rund 26.000 Views gesprungen (26 s Average watch time bei 38 s, 23,2 % Skip rate, fast nur Nicht-Follower), etwa fünfmal Eis-Laser (#11). Snow (#19) blieb an der üblichen Decke, der Day-19-Car-Edit (Testreel vom 16.12. 20:36) bei 9 s Average watch time (von 29 s) und 41,6 % Skip rate. Es trägt also der V8-Sound im normalen satisfying Loop, nicht das Auto-Thema.
+
+Darum lief am 17.12. **sofort** (Jeromes Wunsch) das Extra-Testreel **X2**, zusätzlich zu den 28: exakt der 38-s-Loop von #17 (Seed 98979, Farben Koralle, „Can it reach 2048?“), keine Auto-Bilder, nur ein neuer Sound, **Idle to Redline** (`redline`, Studio 4.14.0 auf dem Branch `sounds-4.14`): Leerlauf am Anfang, Drehzahl und Tonhöhe steigen mit jeder Verdopplung, auf dem höchsten, letzten Rücksprung kurz vor dem Schaltpunkt ein Cut, keine Auflösung. Caption von Jerome (Tags `#v8 #carsound #enginesound #redline`). In 4.14.0 klingen alle alten Sounds Byte für Byte wie in 4.13.0, das Bild ist dasselbe; `plan.json` zeigt deshalb jetzt auf 4.14.0.
+
+Gemessen wird X2 gegen V8 (#17) und Day 19 nach Average watch time und Skip rate, nicht nur nach Views: Day 19 steht in `plan.json` unter `extra_links` und wird bei jeder Messung mitgemessen (`n: "D19"`), `report.mjs` zeigt den Vergleich unter `compare` (Werte nach etwa 24 h, die letzte Messung und Jeromes Zahlen vom 17.12.), dazu je Sound und je Hook jetzt auch mittlere Watch time und Skip rate.
